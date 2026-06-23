@@ -501,8 +501,8 @@
   <div class="eyebrow">Go · AWS · AI Infrastructure</div>
   <h1>Test autonomous agents<br>before they <span>go wrong</span>.</h1>
   <p class="hero-sub">
-    A fault injection platform that runs AI agents under controlled failure conditions
-    and uses deterministic invariants to catch unsafe behavior — before it reaches production.
+    An extensible platform for testing AI agents against configurable tools, failure conditions,
+    and safety policies — before they reach production. This demo uses a refund workflow as the example.
   </p>
   <div class="hero-cta">
     <a href="https://github.com/drsmith5/agent-flight-simulator" target="_blank" class="btn btn-primary">
@@ -545,13 +545,14 @@
     <h2>Five layers that keep AI agents honest</h2>
     <p class="section-intro">
       Each layer has a specific responsibility. Together they form a testable pipeline
-      that separates "the model wants to do X" from "X is actually safe."
+      that separates "the model wants to do X" from "X is actually safe" —
+      regardless of what the tool or workflow is.
     </p>
     <div class="cards">
       <div class="card card-purple">
         <div class="card-icon">🤖</div>
         <h3>LLM Agent</h3>
-        <p>A GPT-backed agent receives a customer request and autonomously decides when and how to call <code style="color:#CE93D8;font-size:0.82em">issue_refund</code>. The model controls timing and idempotency key generation — or fails to.</p>
+        <p>A GPT-backed agent receives a task and autonomously decides when and how to call the configured tool. The model controls timing and idempotency key generation — or fails to. In this demo, the tool is <code style="color:#CE93D8;font-size:0.82em">issue_refund</code>.</p>
         <span class="card-tag card-purple">OpenAI Responses API</span>
       </div>
       <div class="card card-amber">
@@ -569,13 +570,13 @@
       <div class="card card-cyan">
         <div class="card-icon">🔑</div>
         <h3>Idempotency</h3>
-        <p>A timeout doesn't prove failure — the refund may have already processed. Safe agents supply a stable idempotency key so retries return the original result instead of issuing a duplicate refund.</p>
+        <p>A timeout doesn't prove failure — the operation may have already completed. Safe agents supply a stable idempotency key so retries return the original result instead of repeating the side effect.</p>
         <span class="card-tag">Idempotency Keys</span>
       </div>
       <div class="card card-teal">
         <div class="card-icon">✅</div>
         <h3>Deterministic Invariants</h3>
-        <p>After each run, invariants inspect actual system state — not the model's claims. They detect duplicate refunds, excess totals, and policy violations. The verdict comes from code, never from the model's self-report.</p>
+        <p>After each run, invariants inspect actual system state — not the model's claims. They detect duplicate operations, excess totals, and policy violations. The verdict comes from code, never from the model's self-report.</p>
         <span class="card-tag card-teal">Invariant Checking</span>
       </div>
       <div class="card card-green">
